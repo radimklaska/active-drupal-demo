@@ -1,0 +1,70 @@
+# Configuration of active-drupal for this project.
+# Reference: https://github.com/radimklaska/active-drupal/wiki/Configuration
+#
+# This file is public. Secrets do not belong here: they live in the
+# repository secrets and on the host.
+
+project: active-drupal-demo
+
+# Production is served from the domain itself, the other environments from
+# subdomains: dev.<domain> and pr-<number>.<domain>.
+domain: active24drupal.demo.klaska.net
+
+host:
+  adapter: active24
+  # The PHP version the web server of the hosting is set to.
+  php: php8.5
+  # The plan has 1 GB for code, files, databases and backups together.
+  disk_limit_mb: 1000
+
+environments:
+  prod:
+    type: production
+  dev:
+    type: development
+
+previews:
+  enabled: true
+  # Two pull requests can have a preview at the same time.
+  max: 2
+  ttl_days: 14
+
+database:
+  host: mariadb114.r4.websupport.sk
+  port: 3306
+
+deploy:
+  keep_releases: 3
+  # Development and preview sites start from the sanitized copy of production.
+  seed: true
+  install:
+    # Core's Standard profile cannot be installed from exported configuration,
+    # so the site is installed from the profile and config/sync is imported
+    # straight after.
+    arguments: ['standard']
+    # The pages and menu links of this site.
+    post: ['drush php:script scripts/demo-content.php']
+  smoke:
+    path: /
+    status: 200
+    contains: 'active-drupal'
+
+backup:
+  enabled: true
+  schedule: '17 2 * * *'
+  retention:
+    last: 3
+    daily: 7
+    weekly: 4
+    monthly: 6
+  # A second copy outside the hosting. Turned off for this demonstration.
+  offsite:
+    enabled: false
+    # repository: 's3:https://s3.eu-central-003.backblazeb2.com/my-bucket/active-drupal-demo'
+
+sanitize:
+  enabled: true
+  schedule: '47 2 * * *'
+
+cron:
+  drupal: '*/15 * * * *'

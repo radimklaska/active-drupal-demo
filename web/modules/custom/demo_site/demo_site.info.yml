@@ -1,0 +1,7 @@
+name: 'Demo site'
+type: module
+description: 'Shows which release and environment a page was served from.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - drupal:block

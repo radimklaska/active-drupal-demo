@@ -1,0 +1,20 @@
+uuid: 70e25747-1236-43dc-a9d5-7b54fab94a8c
+langcode: en
+status: true
+dependencies:
+  module:
+    - demo_site
+  theme:
+    - olivero
+id: olivero_deployment_info
+theme: olivero
+region: footer_bottom
+weight: -10
+provider: null
+plugin: demo_site_deployment_info
+settings:
+  id: demo_site_deployment_info
+  label: 'Deployment info'
+  label_display: '0'
+  provider: demo_site
+visibility: {  }

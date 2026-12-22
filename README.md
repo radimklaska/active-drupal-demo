@@ -1,2 +1,102 @@
 # active-drupal-demo
-Demo Drupal 11 site deployed and operated with active-drupal.
+
+A small Drupal 11 site that is deployed and operated with
+[active-drupal](https://github.com/radimklaska/active-drupal), a toolkit that
+runs Drupal on low-cost shared hosting with a Git-driven workflow.
+
+The site is the demonstration of the toolkit and a working example of a
+project that uses it:
+
+| Environment | Address | Deployed |
+|---|---|---|
+| Production | <https://active24drupal.demo.klaska.net> | by hand, from `main` |
+| Development | <https://dev.active24drupal.demo.klaska.net> | on every push to `main` |
+| Previews | `https://pr-<number>.active24drupal.demo.klaska.net` | for every pull request from a branch of this repository |
+
+Development and preview sites ask for a user name and a password.
+
+## What is in the repository
+
+| Path | What it is |
+|---|---|
+| `active-drupal.yml` | The project as active-drupal sees it: name, domain, environments, backups. |
+| `.github/workflows/` | Four short workflows that call the reusable workflows of the toolkit. |
+| `composer.json`, `composer.lock` | Drupal core, the contributed modules and the toolkit. |
+| `config/sync/` | The exported configuration, imported on every deploy. |
+| `config/splits/` | What differs between production (`prod`) and everything else (`nonprod`). |
+| `web/sites/default/settings.php` | Settings shared by all environments. It includes the settings of the toolkit. |
+| `web/modules/custom/demo_site/` | A block that shows which release a page was served from. |
+| `scripts/demo-content.php` | Creates the pages and menu links after a fresh install. |
+| `.ddev/` | The local development environment. |
+
+The site uses core's Standard profile, the Olivero theme and these contributed
+modules: Configuration Split, Environment Indicator, Stage File Proxy (not on
+production) and Configuration Read-only (production only). Visitors cannot
+register and there are no comments or contact forms.
+
+## Working on the site
+
+You need [DDEV](https://ddev.com/).
+
+```bash
+git clone https://github.com/radimklaska/active-drupal-demo.git
+cd active-drupal-demo
+ddev start
+ddev composer install
+ddev drush site:install standard --yes
+ddev drush php:script vendor/radimklaska/active-drupal/drupal/align-site-uuid.php
+ddev drush deploy --yes
+ddev drush config:import --yes
+ddev drush php:script scripts/demo-content.php
+ddev launch
+```
+
+Those are the steps a new environment on the hosting goes through as well.
+People with SSH access to the hosting can start from the sanitized copy of
+production instead: see `ddev pull-sanitized --help`.
+
+After changing configuration in the user interface, export it and commit the
+result:
+
+```bash
+ddev drush config:export --yes
+```
+
+## How a change goes live
+
+1. Open a pull request. The checks run, and a preview site is built for it.
+2. Merge it. The development site is updated.
+3. Start the **Deploy** workflow for `prod` from the Actions tab.
+
+Backups, restores, rollbacks and the other operations are started from the
+**Operations** workflow. The **Watchdog** workflow checks the environments
+once a day.
+
+## How this project was set up
+
+The steps are the ones from
+[Getting started](https://github.com/radimklaska/active-drupal/wiki/Getting-started):
+
+1. `composer create-project drupal/recommended-project`, then
+   `composer require drush/drush radimklaska/active-drupal` and the modules.
+2. `"radimklaska/active-drupal"` added to
+   `extra.drupal-scaffold.allowed-packages` in `composer.json`.
+3. `vendor/bin/active-drupal init`, then `active-drupal.yml` filled in.
+4. On the hosting: SSH access turned on, the public half of a deploy key
+   added, a wildcard certificate issued for the domain.
+5. These repository secrets:
+
+   | Secret | What it holds |
+   |---|---|
+   | `DEPLOY_SSH_HOST`, `DEPLOY_SSH_PORT`, `DEPLOY_SSH_USER` | Where the hosting accepts SSH. |
+   | `DEPLOY_SSH_KEY` | The private half of the deploy key. |
+   | `DEPLOY_SSH_KNOWN_HOSTS` | The host key of the hosting, so that deploys talk to the right server only. |
+   | `ACTIVE24_API_KEY`, `ACTIVE24_API_SECRET` | A key for the hosting API, used to create databases. |
+   | `PREVIEW_AUTH` | `user:password` that development and preview sites ask for. |
+
+Nothing else is stored outside the hosting: database passwords, the hash salt
+and the backup password are created on the host and stay there.
+
+## License
+
+GPL-2.0-or-later, like Drupal.

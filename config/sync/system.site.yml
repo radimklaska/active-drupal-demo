@@ -1,0 +1,14 @@
+_core:
+  default_config_hash: 8Dt5RwcCjBWPI26uQwNdylRsMslnf_lXx8DlHKso6BQ
+langcode: en
+uuid: 3f872547-d043-49b6-b894-2ed112149aad
+name: active-drupal
+mail: admin@example.com
+slogan: 'Git-driven Drupal hosting on a shared host'
+page:
+  403: ''
+  404: ''
+  front: /home
+weight_select_max: 100
+default_langcode: en
+mail_notification: null

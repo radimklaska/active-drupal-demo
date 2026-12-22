@@ -1,0 +1,17 @@
+uuid: 68d2a039-2a9f-4665-9a0c-f64abc805016
+langcode: en
+status: false
+dependencies: {  }
+id: prod
+label: Production
+description: 'What only production has. Configuration there changes through deployments only.'
+weight: 0
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/splits/prod
+module:
+  config_readonly: 0
+theme: {  }
+complete_list: {  }
+partial_list: {  }

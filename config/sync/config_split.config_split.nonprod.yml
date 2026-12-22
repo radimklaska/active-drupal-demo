@@ -1,0 +1,17 @@
+uuid: 515a7622-11c6-4ab1-a9d7-8cb967a4d72a
+langcode: en
+status: true
+dependencies: {  }
+id: nonprod
+label: 'Not production'
+description: 'Development helpers for every environment that is not production: local machines, dev and previews.'
+weight: 0
+stackable: false
+no_patching: false
+storage: folder
+folder: ../config/splits/nonprod
+module:
+  stage_file_proxy: 0
+theme: {  }
+complete_list: {  }
+partial_list: {  }
