@@ -40,11 +40,13 @@ final class DeploymentInfoBlock extends BlockBase {
     $release = (string) $deployment['release'];
     $build = [
       '#type' => 'inline_template',
-      '#template' => '{{ "Environment"|t }}: <strong>{{ environment }}</strong> · {{ "Release"|t }}: <code>{{ release }}</code>{% if commit_url %} · <a href="{{ commit_url }}">{{ "source of this release"|t }}</a>{% endif %}',
+      '#template' => '{{ "Environment"|t }}: <strong>{{ environment }}</strong> · {{ "Release"|t }}: <code>{{ release }}</code>{% if commit_url %} · <a href="{{ commit_url }}">{{ "source of this release"|t }}</a>{% endif %} · PHP {{ php }}',
       '#context' => [
         'environment' => (string) ($deployment['environment'] ?? ''),
         'release' => $release,
         'commit_url' => NULL,
+        // Major and minor version only: enough to see what the host runs.
+        'php' => PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION,
       ],
     ];
     // A release is named after the time it was built and the commit it was built from.
