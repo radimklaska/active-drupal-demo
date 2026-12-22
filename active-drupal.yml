@@ -32,6 +32,10 @@ previews:
 database:
   host: mariadb114.r4.websupport.sk
   port: 3306
+  # Databases are named ad_demo_prod, ad_demo_dev, ad_demo_preview_1 and so on.
+  # Names must be unique on the provider's database server, and the name of a
+  # deleted database cannot be used again, so pick a prefix once and keep it.
+  prefix: ad_demo
 
 deploy:
   keep_releases: 3
