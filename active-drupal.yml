@@ -51,7 +51,7 @@ deploy:
   smoke:
     path: /
     status: 200
-    contains: 'a text the page does not have'
+    contains: 'active-drupal'
 
 backup:
   enabled: true
