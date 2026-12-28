@@ -68,14 +68,13 @@ jobs:
       github.event_name == 'pull_request' && github.event.action != 'closed'
       && github.event.pull_request.head.repo.full_name == github.repository
       && github.actor != 'dependabot[bot]'
-    uses: radimklaska/active-drupal/.github/workflows/deploy.yml@claude/project-thread-9lhusl
+    uses: radimklaska/active-drupal/.github/workflows/deploy.yml@main
     permissions:
       contents: read
       # For the overview of the environments on the Deployments page.
       deployments: write
     with:
       environment: pr-${{ github.event.pull_request.number }}
-      toolkit-ref: claude/project-thread-9lhusl
       php-version: '8.5'
     secrets:
       DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
