@@ -62,7 +62,7 @@ function demo_site_deploy_security_run(): string {
     ],
     // Environments.
     '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c003' => [
-      'The exception is the daily update of Drupal and its modules, which goes live by itself when the browser tests pass.' => 'The exception is an automatic update of Drupal and its modules, which goes live by itself when the browser tests pass.',
+      'not a side effect of a merge. Configuration is' => 'not a side effect of a merge. The exception is an automatic update of Drupal and its modules, which goes live by itself when the browser tests pass. Configuration is',
     ],
     // Automatic updates.
     '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c006' => [
