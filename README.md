@@ -26,7 +26,7 @@ default. They hold sanitized data and tell search engines to stay away.
 | Path | What it is |
 |---|---|
 | `active-drupal.yml` | The project as active-drupal sees it: name, domain, environments, backups. |
-| `.github/workflows/` | Five short workflows that call the reusable workflows of the toolkit. |
+| `.github/workflows/` | Six short workflows that call the reusable workflows of the toolkit. |
 | `composer.json`, `composer.lock` | Drupal core, the contributed modules and the toolkit. |
 | `config/sync/` | The exported configuration, imported on every deploy. |
 | `config/splits/` | What differs between production (`prod`) and everything else (`nonprod`). |
@@ -51,15 +51,17 @@ git clone https://github.com/radimklaska/active-drupal-demo.git
 cd active-drupal-demo
 ddev start
 ddev composer install
-ddev drush site:install standard --yes
-ddev drush php:script vendor/radimklaska/active-drupal/drupal/align-site-uuid.php
-ddev drush deploy --yes
-ddev drush config:import --yes
-ddev drush php:script scripts/demo-content.php
+ddev exec vendor/bin/active-drupal drush:local -- site:install standard
+ddev exec vendor/bin/active-drupal drush:local -- php:script vendor/radimklaska/active-drupal/drupal/align-site-uuid.php
+ddev exec vendor/bin/active-drupal drush:local -- deploy
+ddev exec vendor/bin/active-drupal drush:local -- config:import
+ddev exec vendor/bin/active-drupal drush:local -- php:script scripts/demo-content.php
 ddev launch
 ```
 
 Those are the steps a new environment on the hosting goes through as well.
+`drush:local` takes the usual Drush commands. Drush 15 has no `drush` program any
+more, so `ddev drush` does not work here.
 People with SSH access to the hosting can start from the sanitized copy of
 production instead: see `ddev pull-sanitized --help`.
 
@@ -67,7 +69,7 @@ After changing configuration in the user interface, export it and commit the
 result:
 
 ```bash
-ddev drush config:export --yes
+ddev exec vendor/bin/active-drupal drush:local -- config:export
 ```
 
 The browser tests need Node.js. They run against the DDEV site, or against
@@ -117,6 +119,10 @@ Backups, restores, rollbacks and the other operations are started from the
 **Operations** workflow. The **Watchdog** workflow checks the environments
 once a day.
 
+The **Notifications** workflow reports to two Discord channels: failures, what
+waits for a person and deploys to production go to the priority channel, all
+other deploys and updates to the normal one.
+
 ## How this project was set up
 
 The steps are the ones from
@@ -138,6 +144,7 @@ The steps are the ones from
    | `DEPLOY_SSH_KNOWN_HOSTS` | The host key of the hosting, so that deploys talk to the right server only. |
    | `ACTIVE24_API_KEY`, `ACTIVE24_API_SECRET` | A key for the hosting API, used to create databases. |
    | `PREVIEW_AUTH` | `user:password` for development and preview sites. Not used while `protect` is off. |
+   | `DISCORD_WEBHOOK`, `DISCORD_WEBHOOK_PRIORITY` | The webhooks of the two Discord channels. |
 
 Nothing else is stored outside the hosting: database passwords, the hash salt
 and the backup password are created on the host and stay there.

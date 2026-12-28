@@ -37,7 +37,7 @@ $pages = [
     'menu' => NULL,
     'body' => <<<HTML
 <p><strong>active-drupal</strong> is an open source toolkit that runs Drupal sites on low-cost shared hosting with the workflow of a managed platform: every change goes through Git, every environment is built the same way, and every deploy can be undone.</p>
-<p>It is written for <a href="https://www.active24.cz/">Active24</a> web hosting and works on any host that offers SSH, PHP and a MySQL or MariaDB database.</p>
+<p>It is written for <a href="https://www.active24.cz/?ref=NT4vHVwwRw">Active24</a> web hosting and works on any host that offers SSH, PHP and a MySQL or MariaDB database.</p>
 <h2>What you get</h2>
 <ul>
   <li><strong>Deploys from Git.</strong> GitHub Actions builds the site with Composer and uploads a complete release. The switch to it takes a moment, and a release that fails its check is rolled back by itself.</li>
