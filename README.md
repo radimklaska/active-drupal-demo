@@ -9,8 +9,8 @@ project that uses it:
 
 | Environment | Address | Deployed |
 |---|---|---|
-| Production | <https://active24drupal.demo.klaska.net> | by hand, from `main` |
-| Development | <https://dev.active24drupal.demo.klaska.net> | on every push to `main` |
+| Production | <https://active24drupal.demo.klaska.net> | by hand, from `main`, and after an automatic update |
+| Development | <https://dev.active24drupal.demo.klaska.net> | on every push to `main`, and after an automatic update |
 | Previews | `https://pr-<number>.active24drupal.demo.klaska.net` | for every pull request from a branch of this repository |
 
 Development and preview sites ask for a user name and a password.
@@ -20,13 +20,14 @@ Development and preview sites ask for a user name and a password.
 | Path | What it is |
 |---|---|
 | `active-drupal.yml` | The project as active-drupal sees it: name, domain, environments, backups. |
-| `.github/workflows/` | Four short workflows that call the reusable workflows of the toolkit. |
+| `.github/workflows/` | Five short workflows that call the reusable workflows of the toolkit. |
 | `composer.json`, `composer.lock` | Drupal core, the contributed modules and the toolkit. |
 | `config/sync/` | The exported configuration, imported on every deploy. |
 | `config/splits/` | What differs between production (`prod`) and everything else (`nonprod`). |
 | `web/sites/default/settings.php` | Settings shared by all environments. It includes the settings of the toolkit. |
 | `web/modules/custom/demo_site/` | A block that shows which release a page was served from. |
 | `scripts/demo-content.php` | Creates the pages and menu links after a fresh install. |
+| `tests/playwright/` | Browser tests. Every pull request has to pass them. |
 | `.ddev/` | The local development environment. |
 
 The site uses core's Standard profile, the Olivero theme and these contributed
@@ -62,11 +63,31 @@ result:
 ddev drush config:export --yes
 ```
 
+The browser tests need Node.js. They run against the DDEV site, or against
+`BASE_URL`:
+
+```bash
+cd tests/playwright
+npm ci
+npx playwright install chromium
+DRUPAL_ADMIN_USER=admin DRUPAL_ADMIN_PASSWORD=... npx playwright test
+```
+
+They create and delete pages, so do not give them the password of production.
+
 ## How a change goes live
 
 1. Open a pull request. The checks run, and a preview site is built for it.
 2. Merge it. The development site is updated.
 3. Start the **Deploy** workflow for `prod` from the Actions tab.
+
+Updates do this by themselves. Every day at 10:00 (Europe/Prague) the
+**Updates** workflow looks for new versions of Drupal core, the modules and all
+other Composer packages. It opens a pull request with them, and when the checks
+and the browser tests pass it merges the pull request and deploys to development
+and then to production. That deploy ships everything on `main`. When a test
+fails, the pull request stays open. `updates` in `active-drupal.yml` turns this
+down or off.
 
 Backups, restores, rollbacks and the other operations are started from the
 **Operations** workflow. The **Watchdog** workflow checks the environments

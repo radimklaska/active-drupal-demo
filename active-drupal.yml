@@ -53,6 +53,19 @@ deploy:
     status: 200
     contains: 'active-drupal'
 
+# Daily updates of Drupal core, modules and all other Composer packages
+# (.github/workflows/updates.yml). They need Playwright tests in
+# tests/playwright/specs.
+updates:
+  # Open a pull request when there are updates.
+  enabled: true
+  # Merge it without asking when the checks and the Playwright tests pass.
+  auto_merge: true
+  # Where to deploy after such a merge, one after the other; the first failure
+  # stops the rest. A deploy ships everything that is on the main branch, not
+  # only the updates.
+  deploy: ['dev', 'prod']
+
 backup:
   enabled: true
   schedule: '17 2 * * *'

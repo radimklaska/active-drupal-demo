@@ -17,3 +17,4 @@ jobs:
     uses: radimklaska/active-drupal/.github/workflows/ci.yml@main
     with:
       php-version: '8.5'
+      browser-tests: true

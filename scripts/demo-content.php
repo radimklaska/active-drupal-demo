@@ -78,7 +78,7 @@ HTML,
     'body' => <<<HTML
 <p>All environments of a project share one hosting account. Each has its own code, database, files and address.</p>
 <h2>Production</h2>
-<p>The public site, on the domain itself. It is deployed by hand from the main branch, so going live is a decision and not a side effect of a merge. Configuration is read-only in its user interface: changes arrive with deploys.</p>
+<p>The public site, on the domain itself. It is deployed by hand from the main branch, so going live is a decision and not a side effect of a merge. The exception is the daily update of Drupal and its modules, which goes live by itself when the browser tests pass. Configuration is read-only in its user interface: changes arrive with deploys.</p>
 <h2>Development</h2>
 <p>A site on <code>dev.</code> in front of the domain that follows the main branch. Every push to main is deployed there, which shows the next production release before it is one.</p>
 <h2>Previews</h2>

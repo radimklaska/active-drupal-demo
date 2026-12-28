@@ -1,0 +1,96 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const pages = [
+  { path: '/', title: 'Drupal on shared hosting, deployed like on a platform' },
+  { path: '/how-it-works', title: 'How it works' },
+  { path: '/environments', title: 'Environments' },
+  { path: '/backups', title: 'Backups and recovery' },
+  { path: '/get-started', title: 'Get started' },
+];
+
+for (const { path, title } of pages) {
+  test(`${path} is complete`, async ({ page, baseURL }) => {
+    const problems: string[] = [];
+    page.on('pageerror', (error) => problems.push(`script error: ${error.message}`));
+    page.on('response', (response) => {
+      if (response.url().startsWith(baseURL!) && response.status() >= 400) {
+        problems.push(`${response.status()} ${response.url()}`);
+      }
+    });
+
+    const response = await page.goto(path);
+
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+    // The theme is applied: Olivero brings its own font.
+    await expect(page.locator('body')).toHaveCSS('font-family', /metropolis/i);
+    await expect(page.getByRole('contentinfo')).toContainText(/Release: |does not run from a deployed release/);
+    expect(problems).toEqual([]);
+  });
+}
+
+/** Olivero folds the menu behind a button whenever its items do not fit on one line. */
+async function followMenu(page: Page, title: string): Promise<void> {
+  const link = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: title });
+  await expect(async () => {
+    if (!(await link.isVisible())) {
+      await page.locator('[data-drupal-selector="mobile-nav-button"]').click({ timeout: 1000 });
+    }
+    await link.click({ timeout: 2000 });
+  }).toPass({ timeout: 15_000 });
+}
+
+test('the main menu leads to every page', async ({ page }) => {
+  await page.goto('/');
+  for (const { path, title } of pages.slice(1)) {
+    await followMenu(page, title);
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+    await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+  }
+});
+
+test('the front page leads on to the next steps', async ({ page }) => {
+  for (const { path, title } of [pages[1], pages[4]]) {
+    await page.goto('/');
+    await page.getByRole('main').getByRole('link', { name: title }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+  }
+});
+
+test('the footer links to the source code and the documentation', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  const links = {
+    'Source code': 'https://github.com/radimklaska/active-drupal',
+    'Documentation': 'https://github.com/radimklaska/active-drupal/wiki',
+    'Source of this site': 'https://github.com/radimklaska/active-drupal-demo',
+  };
+  for (const [name, address] of Object.entries(links)) {
+    await expect(footer.getByRole('link', { name, exact: true })).toHaveAttribute('href', address);
+  }
+});
+
+test('the menu opens on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const link = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Environments' });
+  await expect(link).toBeHidden();
+
+  await page.locator('[data-drupal-selector="mobile-nav-button"]').click();
+  await link.click();
+
+  await expect(page.getByRole('heading', { level: 1, name: 'Environments' })).toBeVisible();
+});
+
+test('visitors cannot register or see the administration', async ({ page }) => {
+  for (const path of ['/user/register', '/admin', '/node/add/page']) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(403);
+  }
+});
+
+test('an unknown address gives a proper "not found" page', async ({ page }) => {
+  const response = await page.goto('/no-such-page');
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+});
