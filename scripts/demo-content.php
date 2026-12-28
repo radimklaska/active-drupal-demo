@@ -92,7 +92,7 @@ HTML,
 <p>A site for each pull request, on <code>pr-&lt;number&gt;.</code> in front of the domain. It is created when the pull request opens, updated with each push and removed when the pull request closes. Previews are made for branches of the repository itself, never for forks.</p>
 <h2>Kept apart from production</h2>
 <ul>
-  <li>Every environment that is not production asks for a user name and a password and tells search engines to stay away.</li>
+  <li>Every environment that is not production tells search engines to stay away. By default it also asks for a user name and a password. This demonstration has that turned off, so anyone can look at its development site and previews.</li>
   <li>They start from a copy of production in which e-mail addresses and passwords were replaced.</li>
   <li>Mail they would send is collected and not sent.</li>
   <li>Uploaded files that a copy lacks are fetched from production when a page needs them.</li>

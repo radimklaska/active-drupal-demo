@@ -51,3 +51,31 @@ function demo_site_deploy_automatic_updates(): string {
   $front->save();
   return 'Added automatic updates to the front page.';
 }
+
+/**
+ * Say that development and preview sites do not ask for a password anymore.
+ */
+function demo_site_deploy_open_previews(): string {
+  $nodes = \Drupal::entityTypeManager()->getStorage('node');
+  $found = $nodes->loadByProperties(['uuid' => '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c003']);
+  $page = reset($found);
+  if ($page === FALSE) {
+    return 'There is no demo content to change yet.';
+  }
+
+  $before = '<li>Every environment that is not production asks for a user name and a password and tells search engines to stay away.</li>';
+  $after = '<li>Every environment that is not production tells search engines to stay away. By default it also asks for a user name and a password. This demonstration has that turned off, so anyone can look at its development site and previews.</li>';
+  $body = $page->get('body')->value;
+  if (str_contains($body, $after)) {
+    return 'The page about environments is up to date already.';
+  }
+  if (!str_contains($body, $before)) {
+    return 'The page about environments was changed by hand. Mention there yourself that previews have no password.';
+  }
+  $page->get('body')->value = str_replace($before, $after, $body);
+  $page->setNewRevision();
+  $page->setRevisionLogMessage('Development and preview sites are open to everybody.');
+  $page->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+  $page->save();
+  return 'Updated the page about environments.';
+}
