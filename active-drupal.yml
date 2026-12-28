@@ -54,7 +54,8 @@ deploy:
     contains: 'active-drupal'
 
 # Daily updates of Drupal core, modules and all other Composer packages
-# (.github/workflows/updates.yml).
+# (.github/workflows/updates.yml). They need Playwright tests in
+# tests/playwright/specs.
 updates:
   # Open a pull request when there are updates.
   enabled: true
