@@ -9,8 +9,8 @@ project that uses it:
 
 | Environment | Address | Deployed |
 |---|---|---|
-| Production | <https://active24drupal.demo.klaska.net> | by hand, from `main`, and after an automatic update |
-| Development | <https://dev.active24drupal.demo.klaska.net> | on every push to `main`, and after an automatic update |
+| Production | <https://active24drupal.demo.klaska.net> | on every push to `main` |
+| Development | <https://dev.active24drupal.demo.klaska.net> | on every push to `dev` |
 | Previews | `https://pr-<number>.active24drupal.demo.klaska.net` | for every pull request from a branch of this repository |
 
 The [Deployments page](https://github.com/radimklaska/active-drupal-demo/deployments)
@@ -84,18 +84,33 @@ They create and delete pages, so do not give them the password of production.
 
 ## How a change goes live
 
-1. Open a pull request. The checks run, and a preview site is built for it.
+1. Open a pull request to `dev`. The checks run, and a preview site is built for it.
 2. Merge it. The development site is updated.
-3. Start the **Deploy** workflow for `prod` from the Actions tab.
+3. When `dev` is ready to go live, open a pull request from `dev` to `main` and
+   merge it with a merge commit, not squash or rebase. Production is updated.
 
-Updates do this by themselves. Every day at 10:00 (Europe/Prague) the
+An urgent fix takes a branch from `main` and a pull request back to `main`. The
+next daily **Updates** run merges it into `dev`.
+
+So `main` is what is live, and its history says what went live and when:
+
+```bash
+git log --first-parent main
+```
+
+After a rollback with the **Operations** workflow, revert the change on `main`
+as well: Git does not know about the rollback, and the next deploy would undo
+it. The daily **Watchdog** run fails while a site does not serve its branch.
+
+Updates work like an urgent fix, by themselves. Every day at 10:00 (Europe/Prague) the
 **Updates** workflow looks for new versions of Drupal core, the modules and all
 other Composer packages. It opens a pull request with them, and when the checks
-and the browser tests pass it merges the pull request and deploys to development
-and then to production. That deploy ships everything on `main`. When a test
+and the browser tests pass it merges the pull request into `main` and deploys
+production. Then it merges `main` into `dev` and deploys development, so nothing
+unfinished on `dev` goes live with an update. When a test
 fails, the pull request stays open. Every Wednesday at 22:30 UTC, right after
 Drupal's weekly security releases, it does the same with security fixes only.
-New major versions get a pull request of their own that waits for a person.
+New major versions get a pull request of their own to `dev` that waits for a person.
 `updates` in `active-drupal.yml` turns this down or off.
 
 Backups, restores, rollbacks and the other operations are started from the

@@ -77,6 +77,32 @@ function demo_site_deploy_security_run(): string {
 }
 
 /**
+ * Describe that main is production and dev is development.
+ */
+function demo_site_deploy_two_branches(): string {
+  // These run in the order of their names, so this one finds the texts of the others.
+  return _demo_site_replace_texts([
+    // Front page.
+    '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c001' => [
+      'Production, a development site that follows the main branch, and a preview site for each pull request.' => 'Production is the main branch, the development site is the dev branch, and each pull request gets a preview site.',
+    ],
+    // Environments.
+    '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c003' => [
+      'It is deployed by hand from the main branch, so going live is a decision and not a side effect of a merge. The exception is an automatic update of Drupal and its modules, which goes live by itself when the browser tests pass.' => 'It serves what is on the main branch. Merging the dev branch into main puts a release live, so the history of main tells what went live and when. Urgent fixes start from main and go back to it. An automatic update of Drupal and its modules does the same by itself when the browser tests pass.',
+      'that follows the main branch. Every push to main is deployed there, which shows the next production release before it is one.' => 'that serves what is on the dev branch. Pull requests are merged there first, which shows the next release before it goes live.',
+    ],
+    // Automatic updates.
+    '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c006' => [
+      'The development site gets the release first, then production. Each deploy takes' => 'Production gets the update. Then it is merged into the dev branch and deployed to the development site. Unfinished work on dev never goes live with an update. Each deploy takes',
+    ],
+    // Get started.
+    '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c005' => [
+      '<li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>' => '<li>Push the dev branch. The development site is installed from the exported configuration. Production follows when you merge dev into main.</li>',
+    ],
+  ], 'The main branch is production, the dev branch is development.');
+}
+
+/**
  * Replaces texts on pages. Other edits made on the site are kept.
  *
  * @param array<string, array<string, string>> $changes
