@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 
-const pages = [
+const pages: { path: string; title: string; menu?: string }[] = [
   { path: '/', title: 'Drupal on shared hosting, deployed like on a platform' },
   { path: '/how-it-works', title: 'How it works' },
   { path: '/environments', title: 'Environments' },
-  { path: '/backups', title: 'Backups and recovery' },
+  { path: '/backups', title: 'Backups and recovery', menu: 'Backups' },
+  { path: '/automatic-updates', title: 'Automatic updates', menu: 'Updates' },
   { path: '/get-started', title: 'Get started' },
 ];
 
@@ -42,19 +43,44 @@ async function followMenu(page: Page, title: string): Promise<void> {
 
 test('the main menu leads to every page', async ({ page }) => {
   await page.goto('/');
-  for (const { path, title } of pages.slice(1)) {
-    await followMenu(page, title);
+  for (const { path, title, menu } of pages.slice(1)) {
+    await followMenu(page, menu ?? title);
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
   }
 });
 
 test('the front page leads on to the next steps', async ({ page }) => {
-  for (const { path, title } of [pages[1], pages[4]]) {
+  for (const { path, title } of pages.filter(({ path }) => ['/how-it-works', '/get-started'].includes(path))) {
     await page.goto('/');
     await page.getByRole('main').getByRole('link', { name: title }).click();
     await expect(page).toHaveURL(new RegExp(`${path}$`));
   }
+});
+
+test('the page about automatic updates is linked from the front page and leads to GitHub', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('main').getByRole('link', { name: 'See them at work' }).click();
+  await expect(page).toHaveURL(/\/automatic-updates$/);
+
+  const demo = 'https://github.com/radimklaska/active-drupal-demo';
+  const links = {
+    'The repository of this site': demo,
+    'Open pull requests': `${demo}/pulls`,
+    'Closed pull requests': `${demo}/pulls?q=is%3Apr+is%3Aclosed`,
+    'GitHub Actions': `${demo}/actions`,
+    'The tests of this site': `${demo}/tree/main/tests/playwright/specs`,
+  };
+  for (const [name, address] of Object.entries(links)) {
+    await expect(page.getByRole('main').getByRole('link', { name, exact: true })).toHaveAttribute('href', address);
+  }
+});
+
+test('the front page leads to the text about the browser tests', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('main').getByRole('link', { name: 'What the tests check' }).click();
+  await expect(page).toHaveURL(/\/automatic-updates#tests$/);
+  await expect(page.getByRole('heading', { name: 'The tests that decide' })).toBeInViewport();
 });
 
 test('the footer links to the source code and the documentation', async ({ page }) => {
@@ -68,6 +94,15 @@ test('the footer links to the source code and the documentation', async ({ page 
   for (const [name, address] of Object.entries(links)) {
     await expect(footer.getByRole('link', { name, exact: true })).toHaveAttribute('href', address);
   }
+});
+
+test('the main menu fits on one line on a desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  // Olivero decides this in a script, so give it the time to fold the menu.
+  await page.waitForTimeout(500);
+  await expect(page.locator('[data-drupal-selector="mobile-nav-button"]')).toBeHidden();
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Get started' })).toBeVisible();
 });
 
 test('the menu opens on a phone', async ({ page }) => {
