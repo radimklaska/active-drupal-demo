@@ -13,7 +13,9 @@ project that uses it:
 | Development | <https://dev.active24drupal.demo.klaska.net> | on every push to `main`, and after an automatic update |
 | Previews | `https://pr-<number>.active24drupal.demo.klaska.net` | for every pull request from a branch of this repository |
 
-Development and preview sites ask for a user name and a password.
+Development and preview sites are open to everybody: `protect` in
+`active-drupal.yml` turns off the password that active-drupal asks for by
+default. They hold sanitized data and tell search engines to stay away.
 
 ## What is in the repository
 
@@ -27,6 +29,7 @@ Development and preview sites ask for a user name and a password.
 | `web/sites/default/settings.php` | Settings shared by all environments. It includes the settings of the toolkit. |
 | `web/modules/custom/demo_site/` | A block that shows which release a page was served from. |
 | `scripts/demo-content.php` | Creates the pages and menu links after a fresh install. |
+| `web/modules/custom/demo_site/demo_site.deploy.php` | Brings changes of that content to sites that already exist. |
 | `tests/playwright/` | Browser tests. Every pull request has to pass them. |
 | `.ddev/` | The local development environment. |
 
@@ -113,7 +116,7 @@ The steps are the ones from
    | `DEPLOY_SSH_KEY` | The private half of the deploy key. |
    | `DEPLOY_SSH_KNOWN_HOSTS` | The host key of the hosting, so that deploys talk to the right server only. |
    | `ACTIVE24_API_KEY`, `ACTIVE24_API_SECRET` | A key for the hosting API, used to create databases. |
-   | `PREVIEW_AUTH` | `user:password` that development and preview sites ask for. |
+   | `PREVIEW_AUTH` | `user:password` for development and preview sites. Not used while `protect` is off. |
 
 Nothing else is stored outside the hosting: database passwords, the hash salt
 and the backup password are created on the host and stay there.

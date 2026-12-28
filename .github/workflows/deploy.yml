@@ -88,7 +88,7 @@ jobs:
           PREVIEW_URL: ${{ needs.preview.outputs.url }}
           RELEASE: ${{ needs.preview.outputs.release }}
         run: |
-          body="Preview: $PREVIEW_URL (release \`$RELEASE\`). It asks for the preview user name and password."
+          body="Preview: $PREVIEW_URL (release \`$RELEASE\`)."
           gh pr comment "$PULL_REQUEST" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body "$body"
 
   preview-cleanup:
