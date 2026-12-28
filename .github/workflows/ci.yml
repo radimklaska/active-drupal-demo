@@ -3,7 +3,7 @@ name: Checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'claude/project-thread-wztxxz']
 
 permissions:
   contents: read
@@ -14,10 +14,11 @@ concurrency:
 
 jobs:
   checks:
-    uses: radimklaska/active-drupal/.github/workflows/ci.yml@main
+    uses: radimklaska/active-drupal/.github/workflows/ci.yml@claude/project-thread-wztxxz
     with:
       php-version: '8.5'
       browser-tests: true
+      toolkit-ref: claude/project-thread-wztxxz
     # With these the tests run on the data of the development site, and the pages
     # are compared with it. Pull requests from forks do not get them.
     secrets:
@@ -27,3 +28,42 @@ jobs:
       DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
       DEPLOY_SSH_KNOWN_HOSTS: ${{ secrets.DEPLOY_SSH_KNOWN_HOSTS }}
       PREVIEW_AUTH: ${{ secrets.PREVIEW_AUTH }}
+
+  # TEMPORARY: a fresh DDEV install against the public production site.
+  rendering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: radimklaska/active-drupal
+          ref: claude/project-thread-wztxxz
+          path: .active-drupal-toolkit
+      - uses: ddev/github-action-setup-ddev@3f54a5a1f9d5113d28f9e8abc49997714a892c04
+        with:
+          autostart: false
+      - run: |
+          set -euo pipefail
+          T=.active-drupal-toolkit
+          composer install -q --no-dev --no-scripts --no-plugins --working-dir=$T
+          ACTIVE_DRUPAL_PROJECT_DIR=$PWD php $T/bin/active-drupal release:plan prod > $RUNNER_TEMP/plan.json
+          export VISUAL_OUTPUT=$RUNNER_TEMP/out
+          $T/scripts/runner-visual.sh prepare
+          $T/scripts/runner-visual.sh take $RUNNER_TEMP/plan.json $RUNNER_TEMP/pictures
+          ddev start -y
+          ddev composer install --no-dev --no-interaction --no-progress
+          ddev drush site:install standard --yes
+          ddev drush php:script $T/drupal/align-site-uuid.php
+          ddev drush deploy --yes
+          ddev drush config:import --yes
+          ddev drush php:script scripts/demo-content.php
+          VISUAL_URL="$(ddev describe -j | jq -r 'select(.raw) | .raw.httpurl')" $T/scripts/runner-visual.sh compare $RUNNER_TEMP/plan.json $RUNNER_TEMP/pictures
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: rendering
+          path: |
+            ${{ runner.temp }}/out
+            ${{ runner.temp }}/pictures
+          retention-days: 1
