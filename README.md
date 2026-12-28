@@ -51,15 +51,17 @@ git clone https://github.com/radimklaska/active-drupal-demo.git
 cd active-drupal-demo
 ddev start
 ddev composer install
-ddev drush site:install standard --yes
-ddev drush php:script vendor/radimklaska/active-drupal/drupal/align-site-uuid.php
-ddev drush deploy --yes
-ddev drush config:import --yes
-ddev drush php:script scripts/demo-content.php
+ddev exec vendor/bin/active-drupal drush:local -- site:install standard
+ddev exec vendor/bin/active-drupal drush:local -- php:script vendor/radimklaska/active-drupal/drupal/align-site-uuid.php
+ddev exec vendor/bin/active-drupal drush:local -- deploy
+ddev exec vendor/bin/active-drupal drush:local -- config:import
+ddev exec vendor/bin/active-drupal drush:local -- php:script scripts/demo-content.php
 ddev launch
 ```
 
 Those are the steps a new environment on the hosting goes through as well.
+`drush:local` takes the usual Drush commands. Drush 15 has no `drush` program any
+more, so `ddev drush` does not work here.
 People with SSH access to the hosting can start from the sanitized copy of
 production instead: see `ddev pull-sanitized --help`.
 
@@ -67,7 +69,7 @@ After changing configuration in the user interface, export it and commit the
 result:
 
 ```bash
-ddev drush config:export --yes
+ddev exec vendor/bin/active-drupal drush:local -- config:export
 ```
 
 The browser tests need Node.js. They run against the DDEV site, or against
