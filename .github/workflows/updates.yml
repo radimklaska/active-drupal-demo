@@ -40,7 +40,7 @@ concurrency:
 
 jobs:
   updates:
-    uses: radimklaska/active-drupal/.github/workflows/update.yml@main
+    uses: radimklaska/active-drupal/.github/workflows/update.yml@claude/project-thread-r0sjvp
     permissions:
       contents: write
       pull-requests: write
@@ -48,6 +48,7 @@ jobs:
       issues: write
     with:
       php-version: '8.5'
+      toolkit-ref: claude/project-thread-r0sjvp
       dry-run: ${{ inputs.dry-run || false }}
       security-only: ${{ inputs.security-only || github.event.schedule == '30 22 * * 3' }}
     secrets:

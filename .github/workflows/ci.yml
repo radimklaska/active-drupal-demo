@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    uses: radimklaska/active-drupal/.github/workflows/ci.yml@main
+    uses: radimklaska/active-drupal/.github/workflows/ci.yml@claude/project-thread-r0sjvp
     with:
       php-version: '8.5'
       browser-tests: true
