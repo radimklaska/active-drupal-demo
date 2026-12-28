@@ -134,8 +134,9 @@ HTML,
   <li><a href="$demo">The repository of this site</a></li>
 </ul>
 <h2>What happens every day</h2>
+<p>The daily run is there to keep the site up to date. It starts at 10:00 Prague time, during office hours, so that somebody is around to pick up any problems.</p>
 <ol>
-  <li><strong>Look.</strong> At 10:00 Prague time the Updates workflow asks Composer for new versions. When there are none, it stops here.</li>
+  <li><strong>Look.</strong> The Updates workflow asks Composer for new versions. When there are none, it stops here.</li>
   <li><strong>Propose.</strong> The new versions go into a pull request that lists every package that changes.</li>
   <li><strong>Test.</strong> The site is installed from scratch with the new versions, and Playwright tests use it in a real browser: they read the pages, follow the menu, sign in, and write and delete a page.</li>
   <li><strong>Merge.</strong> When everything passes, the pull request is merged without anybody asking.</li>
