@@ -27,6 +27,7 @@ Development and preview sites ask for a user name and a password.
 | `web/sites/default/settings.php` | Settings shared by all environments. It includes the settings of the toolkit. |
 | `web/modules/custom/demo_site/` | A block that shows which release a page was served from. |
 | `scripts/demo-content.php` | Creates the pages and menu links after a fresh install. |
+| `web/modules/custom/demo_site/demo_site.deploy.php` | Brings changes of that content to sites that already exist. |
 | `tests/playwright/` | Browser tests. Every pull request has to pass them. |
 | `.ddev/` | The local development environment. |
 
