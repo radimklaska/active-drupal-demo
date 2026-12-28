@@ -103,6 +103,18 @@ function demo_site_deploy_two_branches(): string {
 }
 
 /**
+ * Point the link to Active24 at the maintainer's referral link.
+ */
+function demo_site_deploy_active24_referral(): string {
+  return _demo_site_replace_texts([
+    // Front page.
+    '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c001' => [
+      '<a href="https://www.active24.cz/">' => '<a href="https://www.active24.cz/?ref=NT4vHVwwRw">',
+    ],
+  ], 'Referral link to Active24.');
+}
+
+/**
  * Replaces texts on pages. Other edits made on the site are kept.
  *
  * @param array<string, array<string, string>> $changes
