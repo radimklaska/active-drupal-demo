@@ -117,9 +117,9 @@ Backups, restores, rollbacks and the other operations are started from the
 **Operations** workflow. The **Watchdog** workflow checks the environments
 once a day.
 
-The **Notifications** workflow reports to two Discord channels: failures and
-what waits for a person go to the priority channel, deploys and updates to the
-normal one.
+The **Notifications** workflow reports to two Discord channels: failures, what
+waits for a person and deploys to production go to the priority channel, all
+other deploys and updates to the normal one.
 
 ## How this project was set up
 
