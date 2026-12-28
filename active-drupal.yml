@@ -20,10 +20,8 @@ host:
 environments:
   prod:
     type: production
-    branch: main
   dev:
     type: development
-    branch: dev
 
 previews:
   enabled: true

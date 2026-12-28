@@ -1,8 +1,9 @@
 name: Checks
 
 on:
+  pull_request:
   push:
-    branches: [main, claude/project-thread-wztxxz]
+    branches: [main]
 
 permissions:
   contents: read
@@ -13,12 +14,10 @@ concurrency:
 
 jobs:
   checks:
-    uses: radimklaska/active-drupal/.github/workflows/ci.yml@claude/project-thread-wztxxz
+    uses: radimklaska/active-drupal/.github/workflows/ci.yml@main
     with:
       php-version: '8.5'
       browser-tests: true
-      target-branch: main
-      toolkit-ref: claude/project-thread-wztxxz
     # With these the tests run on sanitized data from the host, and the pages are
     # compared with those before the change. Pull requests from forks do not get them.
     secrets:
