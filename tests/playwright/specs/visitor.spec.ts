@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 const pages = [
   { path: '/', title: 'Drupal on shared hosting, deployed like on a platform' },
@@ -29,12 +29,44 @@ for (const { path, title } of pages) {
   });
 }
 
+/** Olivero folds the menu behind a button whenever its items do not fit on one line. */
+async function followMenu(page: Page, title: string): Promise<void> {
+  const link = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: title });
+  await expect(async () => {
+    if (!(await link.isVisible())) {
+      await page.locator('[data-drupal-selector="mobile-nav-button"]').click({ timeout: 1000 });
+    }
+    await link.click({ timeout: 2000 });
+  }).toPass({ timeout: 15_000 });
+}
+
 test('the main menu leads to every page', async ({ page }) => {
   await page.goto('/');
   for (const { path, title } of pages.slice(1)) {
-    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: title }).click();
+    await followMenu(page, title);
     await expect(page).toHaveURL(new RegExp(`${path}$`));
     await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+  }
+});
+
+test('the front page leads on to the next steps', async ({ page }) => {
+  for (const { path, title } of [pages[1], pages[4]]) {
+    await page.goto('/');
+    await page.getByRole('main').getByRole('link', { name: title }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+  }
+});
+
+test('the footer links to the source code and the documentation', async ({ page }) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  const links = {
+    'Source code': 'https://github.com/radimklaska/active-drupal',
+    'Documentation': 'https://github.com/radimklaska/active-drupal/wiki',
+    'Source of this site': 'https://github.com/radimklaska/active-drupal-demo',
+  };
+  for (const [name, address] of Object.entries(links)) {
+    await expect(footer.getByRole('link', { name, exact: true })).toHaveAttribute('href', address);
   }
 });
 

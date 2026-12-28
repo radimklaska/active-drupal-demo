@@ -73,7 +73,7 @@ npx playwright install chromium
 DRUPAL_ADMIN_USER=admin DRUPAL_ADMIN_PASSWORD=... npx playwright test
 ```
 
-They create and delete a page, so do not give them the password of production.
+They create and delete pages, so do not give them the password of production.
 
 ## How a change goes live
 

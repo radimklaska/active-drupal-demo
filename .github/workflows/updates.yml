@@ -8,8 +8,6 @@
 name: Updates
 
 on:
-  # Temporary, to try the workflow before it is on the main branch.
-  pull_request:
   schedule:
     - cron: '0 10 * * *'
       timezone: Europe/Prague
@@ -29,15 +27,13 @@ concurrency:
 
 jobs:
   updates:
-    uses: radimklaska/active-drupal/.github/workflows/update.yml@claude/project-thread-r0sjvp
+    uses: radimklaska/active-drupal/.github/workflows/update.yml@main
     permissions:
       contents: write
       pull-requests: write
     with:
       php-version: '8.5'
-      dry-run: ${{ inputs.dry-run || github.event_name == 'pull_request' }}
-      branch: ${{ github.head_ref }}
-      toolkit-ref: claude/project-thread-r0sjvp
+      dry-run: ${{ inputs.dry-run || false }}
     secrets:
       DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
       DEPLOY_SSH_PORT: ${{ secrets.DEPLOY_SSH_PORT }}
