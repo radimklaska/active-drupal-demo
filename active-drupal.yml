@@ -29,6 +29,12 @@ previews:
   max: 2
   ttl_days: 14
 
+# Development and preview sites are open to everybody, so that visitors of the
+# demonstration can look at them. They hold sanitized data and still tell
+# search engines to stay away. Other projects should leave this turned on.
+protect:
+  enabled: false
+
 database:
   host: mariadb114.r4.websupport.sk
   port: 3306
