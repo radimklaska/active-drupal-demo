@@ -80,6 +80,7 @@ updates:
 
 # Pictures of these pages, compared by Playwright on a desktop and a phone size:
 # - a pull request, running in DDEV on GitHub, with the development site,
+#   or, when it is for the branch of production, with that branch in DDEV,
 # - development and production with themselves, right before and after a deploy.
 # A difference is a warning with a report; for automatic updates it stops the
 # merge, or the deploy to the next environment.
