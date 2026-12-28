@@ -64,7 +64,7 @@ updates:
   # Where to deploy after such a merge, one after the other; the first failure
   # stops the rest. A deploy ships everything that is on the main branch, not
   # only the updates.
-  deploy: ['dev', 'prod']
+  deploy: []
 
 backup:
   enabled: true

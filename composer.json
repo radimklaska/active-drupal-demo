@@ -19,6 +19,7 @@
         "drupal/environment_indicator": "^4.0",
         "drupal/stage_file_proxy": "^4.0",
         "drush/drush": "^13.8",
+        "psr/simple-cache": "^2.0",
         "radimklaska/active-drupal": "dev-main"
     },
     "conflict": {

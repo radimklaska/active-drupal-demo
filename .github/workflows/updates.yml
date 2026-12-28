@@ -27,12 +27,15 @@ concurrency:
 
 jobs:
   updates:
-    uses: radimklaska/active-drupal/.github/workflows/update.yml@main
+    uses: radimklaska/active-drupal/.github/workflows/update.yml@claude/project-thread-r0sjvp
     permissions:
       contents: write
       pull-requests: write
+      issues: write
     with:
       php-version: '8.5'
+      toolkit-ref: claude/project-thread-r0sjvp
+      branch: claude/project-thread-r0sjvp
       dry-run: ${{ inputs.dry-run || false }}
     secrets:
       DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
