@@ -41,7 +41,7 @@ $pages = [
 <h2>What you get</h2>
 <ul>
   <li><strong>Deploys from Git.</strong> GitHub Actions builds the site with Composer and uploads a complete release. The switch to it takes a moment, and a release that fails its check is rolled back by itself.</li>
-  <li><strong>Environments.</strong> Production, a development site that follows the main branch, and a preview site for each pull request.</li>
+  <li><strong>Environments.</strong> Production is the main branch, the development site is the dev branch, and each pull request gets a preview site.</li>
   <li><strong>Backups.</strong> A snapshot of the database before each deploy, scheduled backups of database and files, and an optional second copy outside the hosting.</li>
   <li><strong>Automatic updates.</strong> New versions of Drupal core, modules and other packages are looked for every day. Security fixes and minor versions go live when the browser tests of the site pass. <a href="/automatic-updates">See them at work</a>.</li>
   <li><strong>Browser tests.</strong> New projects come with Playwright set up and two starter tests. Every pull request and every update is tested in a browser. <a href="/automatic-updates#tests">What the tests check</a>.</li>
@@ -86,9 +86,9 @@ HTML,
     'body' => <<<HTML
 <p>All environments of a project share one hosting account. Each has its own code, database, files and address.</p>
 <h2>Production</h2>
-<p>The public site, on the domain itself. It is deployed by hand from the main branch, so going live is a decision and not a side effect of a merge. The exception is an automatic update of Drupal and its modules, which goes live by itself when the browser tests pass. Configuration is read-only in its user interface: changes arrive with deploys.</p>
+<p>The public site, on the domain itself. It serves what is on the main branch. Merging the dev branch into main puts a release live, so the history of main tells what went live and when. Urgent fixes start from main and go back to it. An automatic update of Drupal and its modules does the same by itself when the browser tests pass. Configuration is read-only in its user interface: changes arrive with deploys.</p>
 <h2>Development</h2>
-<p>A site on <code>dev.</code> in front of the domain that follows the main branch. Every push to main is deployed there, which shows the next production release before it is one.</p>
+<p>A site on <code>dev.</code> in front of the domain that serves what is on the dev branch. Pull requests are merged there first, which shows the next release before it goes live.</p>
 <h2>Previews</h2>
 <p>A site for each pull request, on <code>pr-&lt;number&gt;.</code> in front of the domain. It is created when the pull request opens, updated with each push and removed when the pull request closes. Previews are made for branches of the repository itself, never for forks.</p>
 <h2>Kept apart from production</h2>
@@ -143,7 +143,7 @@ HTML,
   <li><strong>Propose.</strong> The new versions go into a pull request that lists every package that changes.</li>
   <li><strong>Test.</strong> The site is installed from scratch with the new versions, and <a href="#tests">Playwright tests</a> use it in a real browser.</li>
   <li><strong>Merge.</strong> When everything passes, the pull request is merged without anybody asking.</li>
-  <li><strong>Deploy.</strong> The development site gets the release first, then production. Each deploy takes a snapshot of the database before the switch, and a release that fails its check is rolled back.</li>
+  <li><strong>Deploy.</strong> Production gets the update. Then it is merged into the dev branch and deployed to the development site. Unfinished work on dev never goes live with an update. Each deploy takes a snapshot of the database before the switch, and a release that fails its check is rolled back.</li>
 </ol>
 <h2>When a test fails</h2>
 <p>When the updates fail together, the security fixes are tried again on their own, so that nothing else holds them back.</p>
@@ -185,7 +185,7 @@ HTML,
   <li>Let it add its files: <code>vendor/bin/active-drupal init</code>. You get <code>active-drupal.yml</code>, five short workflows, starter browser tests and a DDEV command.</li>
   <li>Describe the project in <code>active-drupal.yml</code>: its name, its domain and the PHP version of the host.</li>
   <li>Give the repository an SSH key that may log in to the hosting, as GitHub secrets.</li>
-  <li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>
+  <li>Push the dev branch. The development site is installed from the exported configuration. Production follows when you merge dev into main.</li>
   <li>Add <a href="/automatic-updates#tests">browser tests</a> for what your site must be able to do. They turn on the <a href="/automatic-updates">automatic updates</a>.</li>
 </ol>
 <p>The <a href="$wiki">documentation</a> covers each step, the set-up of an Active24 account and every setting.</p>
