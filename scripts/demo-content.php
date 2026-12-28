@@ -44,6 +44,7 @@ $pages = [
   <li><strong>Environments.</strong> Production, a development site that follows the main branch, and a preview site for each pull request.</li>
   <li><strong>Backups.</strong> A snapshot of the database before each deploy, scheduled backups of database and files, and an optional second copy outside the hosting.</li>
   <li><strong>Automatic updates.</strong> New versions of Drupal core, modules and other packages are looked for every day. They go live when the browser tests of the site pass. <a href="/automatic-updates">See them at work</a>.</li>
+  <li><strong>Browser tests.</strong> New projects come with Playwright set up and two starter tests. Every pull request and every update is tested in a browser. <a href="/automatic-updates#tests">What the tests check</a>.</li>
   <li><strong>Safe copies of production.</strong> Development and preview sites start from a copy of production with personal data removed.</li>
   <li><strong>Drupal practice built in.</strong> Exported configuration, <code>drush deploy</code>, Configuration Split, settings per environment, and DDEV on your own machine.</li>
 </ul>
@@ -138,13 +139,13 @@ HTML,
 <ol>
   <li><strong>Look.</strong> The Updates workflow asks Composer for new versions. When there are none, it stops here.</li>
   <li><strong>Propose.</strong> The new versions go into a pull request that lists every package that changes.</li>
-  <li><strong>Test.</strong> The site is installed from scratch with the new versions, and Playwright tests use it in a real browser.</li>
+  <li><strong>Test.</strong> The site is installed from scratch with the new versions, and <a href="#tests">Playwright tests</a> use it in a real browser.</li>
   <li><strong>Merge.</strong> When everything passes, the pull request is merged without anybody asking.</li>
   <li><strong>Deploy.</strong> The development site gets the release first, then production. Each deploy takes a snapshot of the database before the switch, and a release that fails its check is rolled back.</li>
 </ol>
 <h2>When a test fails</h2>
 <p>Nothing is merged and nothing is deployed. The pull request stays open for a person to look at, and the site keeps running the versions it has.</p>
-<h2>The tests that decide</h2>
+<h2 id="tests">The tests that decide</h2>
 <p>No person looks at an update before it goes live, so the <a href="https://playwright.dev/">Playwright</a> tests decide. They open the site in a browser and do what visitors and editors do. They run for every pull request as well, always on a copy of the site that is installed just for them and never on production.</p>
 <h3>Out of the box</h3>
 <p>A new project gets this from active-drupal:</p>
@@ -181,7 +182,7 @@ HTML,
   <li>Describe the project in <code>active-drupal.yml</code>: its name, its domain and the PHP version of the host.</li>
   <li>Give the repository an SSH key that may log in to the hosting, as GitHub secrets.</li>
   <li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>
-  <li>Add browser tests for what your site must be able to do. They turn on the <a href="/automatic-updates">automatic updates</a>.</li>
+  <li>Add <a href="/automatic-updates#tests">browser tests</a> for what your site must be able to do. They turn on the <a href="/automatic-updates">automatic updates</a>.</li>
 </ol>
 <p>The <a href="$wiki">documentation</a> covers each step, the set-up of an Active24 account and every setting.</p>
 <h2>Source code</h2>

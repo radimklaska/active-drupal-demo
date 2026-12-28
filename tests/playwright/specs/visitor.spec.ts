@@ -76,6 +76,13 @@ test('the page about automatic updates is linked from the front page and leads t
   }
 });
 
+test('the front page leads to the text about the browser tests', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('main').getByRole('link', { name: 'What the tests check' }).click();
+  await expect(page).toHaveURL(/\/automatic-updates#tests$/);
+  await expect(page.getByRole('heading', { name: 'The tests that decide' })).toBeInViewport();
+});
+
 test('the footer links to the source code and the documentation', async ({ page }) => {
   await page.goto('/');
   const footer = page.getByRole('contentinfo');

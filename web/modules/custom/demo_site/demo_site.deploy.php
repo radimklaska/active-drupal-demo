@@ -36,7 +36,7 @@ function demo_site_deploy_automatic_updates(): string {
   // Only these texts are replaced, so other edits made on the site are kept.
   $changes = [
     $front => [
-      '<li><strong>Safe copies of production.' => '<li><strong>Automatic updates.</strong> New versions of Drupal core, modules and other packages are looked for every day. They go live when the browser tests of the site pass. <a href="/automatic-updates">See them at work</a>.</li>' . "\n  " . '<li><strong>Safe copies of production.',
+      '<li><strong>Safe copies of production.' => '<li><strong>Automatic updates.</strong> New versions of Drupal core, modules and other packages are looked for every day. They go live when the browser tests of the site pass. <a href="/automatic-updates">See them at work</a>.</li>' . "\n  " . '<li><strong>Browser tests.</strong> New projects come with Playwright set up and two starter tests. Every pull request and every update is tested in a browser. <a href="/automatic-updates#tests">What the tests check</a>.</li>' . "\n  " . '<li><strong>Safe copies of production.',
     ],
     // Environments.
     '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c003' => [
@@ -45,7 +45,7 @@ function demo_site_deploy_automatic_updates(): string {
     // Get started.
     '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c005' => [
       'You get <code>active-drupal.yml</code>, four short workflows ' => 'You get <code>active-drupal.yml</code>, five short workflows, starter browser tests ',
-      '<li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>' => '<li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>' . "\n  " . '<li>Add browser tests for what your site must be able to do. They turn on the <a href="/automatic-updates">automatic updates</a>.</li>',
+      '<li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>' => '<li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>' . "\n  " . '<li>Add <a href="/automatic-updates#tests">browser tests</a> for what your site must be able to do. They turn on the <a href="/automatic-updates">automatic updates</a>.</li>',
     ],
   ];
   $messages = [];
