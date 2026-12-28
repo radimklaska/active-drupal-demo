@@ -13,6 +13,10 @@ project that uses it:
 | Development | <https://dev.active24drupal.demo.klaska.net> | on every push to `main`, and after an automatic update |
 | Previews | `https://pr-<number>.active24drupal.demo.klaska.net` | for every pull request from a branch of this repository |
 
+The [Deployments page](https://github.com/radimklaska/active-drupal-demo/deployments)
+of this repository shows which of them are active, with the commit that is live
+and since when.
+
 Development and preview sites are open to everybody: `protect` in
 `active-drupal.yml` turns off the password that active-drupal asks for by
 default. They hold sanitized data and tell search engines to stay away.
