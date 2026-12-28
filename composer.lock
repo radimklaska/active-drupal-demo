@@ -3652,12 +3652,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/radimklaska/active-drupal.git",
-                "reference": "f0e7848aa2984def01dc11de177e797c188173eb"
+                "reference": "c2ffd59796c2b2e2ae18b2994cde1dfb81c1d651"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/radimklaska/active-drupal/zipball/f0e7848aa2984def01dc11de177e797c188173eb",
-                "reference": "f0e7848aa2984def01dc11de177e797c188173eb",
+                "url": "https://api.github.com/repos/radimklaska/active-drupal/zipball/c2ffd59796c2b2e2ae18b2994cde1dfb81c1d651",
+                "reference": "c2ffd59796c2b2e2ae18b2994cde1dfb81c1d651",
                 "shasum": ""
             },
             "require": {
@@ -3710,8 +3710,8 @@
                 "source": "https://github.com/radimklaska/active-drupal",
                 "wiki": "https://github.com/radimklaska/active-drupal/wiki"
             },
-            "time": "2026-12-28T16:47:50+00:00",
-            "published-time": "2026-12-28T16:47:54+00:00"
+            "time": "2026-12-28T20:53:36+00:00",
+            "published-time": "2026-12-28T20:53:41+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
