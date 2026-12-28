@@ -56,13 +56,7 @@ jobs:
           ddev drush deploy --yes
           ddev drush config:import --yes
           ddev drush php:script scripts/demo-content.php
-          VISUAL_URL="$(ddev describe -j | jq -r 'select(.raw) | .raw.httpurl')" $T/scripts/runner-visual.sh compare $RUNNER_TEMP/plan.json $RUNNER_TEMP/pictures > $RUNNER_TEMP/log 2>&1 || true
-          for f in $RUNNER_TEMP/out/results/*backups*desktop/error-context.md $RUNNER_TEMP/out/results/*started*desktop/error-context.md; do echo "=== $f"; cat "$f"; done
-          U="$(ddev describe -j | jq -r 'select(.raw) | .raw.httpurl')"
-          curl -s $U/backups > page.html; head -c 6000 page.html
-          grep -oE '(href|src)="/[^"]*(css|js)[^"]*"' page.html | sed -E 's/^[a-z]+="//;s/"$//;s/&amp;/\&/g' | while read -r a; do curl -s -o /dev/null -w '%{http_code} %{content_type} %{size_download} %{redirect_url}\n' "$U$a"; done
-          ls -la web/sites/default/files web/sites/default/files/css
-          ddev logs | tail -60
+          VISUAL_URL="$(ddev describe -j | jq -r 'select(.raw) | .raw.httpurl')" $T/scripts/runner-visual.sh compare $RUNNER_TEMP/plan.json $RUNNER_TEMP/pictures
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
