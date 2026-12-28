@@ -43,7 +43,7 @@ $pages = [
   <li><strong>Deploys from Git.</strong> GitHub Actions builds the site with Composer and uploads a complete release. The switch to it takes a moment, and a release that fails its check is rolled back by itself.</li>
   <li><strong>Environments.</strong> Production, a development site that follows the main branch, and a preview site for each pull request.</li>
   <li><strong>Backups.</strong> A snapshot of the database before each deploy, scheduled backups of database and files, and an optional second copy outside the hosting.</li>
-  <li><strong>Automatic updates.</strong> New versions of Drupal core, modules and other packages are looked for every day. They go live when the browser tests of the site pass. <a href="/automatic-updates">See them at work</a>.</li>
+  <li><strong>Automatic updates.</strong> New versions of Drupal core, modules and other packages are looked for every day. Security fixes and minor versions go live when the browser tests of the site pass. <a href="/automatic-updates">See them at work</a>.</li>
   <li><strong>Browser tests.</strong> New projects come with Playwright set up and two starter tests. Every pull request and every update is tested in a browser. <a href="/automatic-updates#tests">What the tests check</a>.</li>
   <li><strong>Safe copies of production.</strong> Development and preview sites start from a copy of production with personal data removed.</li>
   <li><strong>Drupal practice built in.</strong> Exported configuration, <code>drush deploy</code>, Configuration Split, settings per environment, and DDEV on your own machine.</li>
@@ -86,7 +86,7 @@ HTML,
     'body' => <<<HTML
 <p>All environments of a project share one hosting account. Each has its own code, database, files and address.</p>
 <h2>Production</h2>
-<p>The public site, on the domain itself. It is deployed by hand from the main branch, so going live is a decision and not a side effect of a merge. The exception is the daily update of Drupal and its modules, which goes live by itself when the browser tests pass. Configuration is read-only in its user interface: changes arrive with deploys.</p>
+<p>The public site, on the domain itself. It is deployed by hand from the main branch, so going live is a decision and not a side effect of a merge. The exception is an automatic update of Drupal and its modules, which goes live by itself when the browser tests pass. Configuration is read-only in its user interface: changes arrive with deploys.</p>
 <h2>Development</h2>
 <p>A site on <code>dev.</code> in front of the domain that follows the main branch. Every push to main is deployed there, which shows the next production release before it is one.</p>
 <h2>Previews</h2>
@@ -131,11 +131,13 @@ HTML,
   <li><a href="$demo/pull/4">The first automatic update</a>: which packages changed, and from which version to which</li>
   <li><a href="$demo/pulls">Open pull requests</a>: what is being worked on, often nothing</li>
   <li><a href="$demo/actions">GitHub Actions</a>: every check, update, deploy and backup operation that ran</li>
-  <li><a href="$demo/actions/workflows/updates.yml">The Updates workflow</a>: the daily runs that look for new versions</li>
+  <li><a href="$demo/actions/workflows/updates.yml">The Updates workflow</a>: the runs that look for new versions</li>
   <li><a href="$demo">The repository of this site</a></li>
 </ul>
-<h2>What happens every day</h2>
+<h2>When it runs</h2>
 <p>The daily run is there to keep the site up to date. It starts at 10:00 Prague time, during office hours, so that somebody is around to pick up any problems.</p>
+<p>A second run installs security fixes only. It starts every Wednesday at 22:30 UTC, half an hour after the <a href="https://www.drupal.org/drupal-security-team/security-release-numbers-and-release-timing">weekly window for Drupal security releases</a> closes, so that a fix does not wait for the morning.</p>
+<h2>What happens in a run</h2>
 <ol>
   <li><strong>Look.</strong> The Updates workflow asks Composer for new versions. When there are none, it stops here.</li>
   <li><strong>Propose.</strong> The new versions go into a pull request that lists every package that changes.</li>
@@ -144,9 +146,10 @@ HTML,
   <li><strong>Deploy.</strong> The development site gets the release first, then production. Each deploy takes a snapshot of the database before the switch, and a release that fails its check is rolled back.</li>
 </ol>
 <h2>When a test fails</h2>
-<p>Nothing is merged and nothing is deployed. The pull request stays open for a person to look at, and the site keeps running the versions it has.</p>
+<p>When the updates fail together, the security fixes are tried again on their own, so that nothing else holds them back.</p>
+<p>What fails is not merged and not deployed. The pull request stays open for a person to look at, and the site keeps running the versions it has.</p>
 <h2 id="tests">The tests that decide</h2>
-<p>No person looks at an update before it goes live, so the <a href="https://playwright.dev/">Playwright</a> tests decide. They open the site in a browser and do what visitors and editors do. They run for every pull request as well, always on a copy of the site that is installed just for them and never on production.</p>
+<p>No person looks at a security fix or a minor version before it goes live, so the <a href="https://playwright.dev/">Playwright</a> tests decide. They open the site in a browser and do what visitors and editors do. They run for every pull request as well, always on a copy of the site that is installed just for them and never on production.</p>
 <h3>Out of the box</h3>
 <p>A new project gets this from active-drupal:</p>
 <ul>
@@ -165,7 +168,8 @@ HTML,
   <li>visitors cannot read unpublished pages, register or open the administration</li>
 </ul>
 <h2>What stays with people</h2>
-<p>Only updates merge themselves. Every other pull request waits for a person.</p>
+<p>New major versions can change how a site works, so they never merge themselves. Each gets a pull request of its own with the test results and a preview, and waits for a person. When a module does not support the new version yet, an issue names it.</p>
+<p>Every pull request that is not an update waits for a person, too.</p>
 <p>New projects that use <a href="$repository">active-drupal</a> have automatic updates turned on. A project can turn off the merging, or the updates altogether, in <code>active-drupal.yml</code>.</p>
 HTML,
   ],
