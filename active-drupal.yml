@@ -18,10 +18,14 @@ host:
   disk_limit_mb: 1000
 
 environments:
+  # A push to the branch of an environment deploys it, and nothing else does. The
+  # names are also in .github/workflows/deploy.yml, because GitHub reads them there.
   prod:
     type: production
+    branch: main
   dev:
     type: development
+    branch: dev
 
 previews:
   enabled: true
@@ -70,9 +74,8 @@ updates:
   # New major versions get a pull request of their own, with a preview. It is
   # never merged automatically. An issue names what blocks one.
   major: true
-  # Where to deploy after such a merge, one after the other; the first failure
-  # stops the rest. A deploy ships everything that is on the main branch, not
-  # only the updates.
+  # Where such a merge goes. With "prod", updates start from main, go live and are
+  # then merged into dev, so nothing unfinished on dev goes live with them.
   deploy: ['dev', 'prod']
 
 backup:
