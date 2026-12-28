@@ -13,6 +13,10 @@ project that uses it:
 | Development | <https://dev.active24drupal.demo.klaska.net> | on every push to `main`, and after an automatic update |
 | Previews | `https://pr-<number>.active24drupal.demo.klaska.net` | for every pull request from a branch of this repository |
 
+The [Deployments page](https://github.com/radimklaska/active-drupal-demo/deployments)
+of this repository shows which of them are active, with the commit that is live
+and since when.
+
 Development and preview sites are open to everybody: `protect` in
 `active-drupal.yml` turns off the password that active-drupal asks for by
 default. They hold sanitized data and tell search engines to stay away.
@@ -89,8 +93,10 @@ Updates do this by themselves. Every day at 10:00 (Europe/Prague) the
 other Composer packages. It opens a pull request with them, and when the checks
 and the browser tests pass it merges the pull request and deploys to development
 and then to production. That deploy ships everything on `main`. When a test
-fails, the pull request stays open. `updates` in `active-drupal.yml` turns this
-down or off.
+fails, the pull request stays open. Every Wednesday at 22:30 UTC, right after
+Drupal's weekly security releases, it does the same with security fixes only.
+New major versions get a pull request of their own that waits for a person.
+`updates` in `active-drupal.yml` turns this down or off.
 
 Backups, restores, rollbacks and the other operations are started from the
 **Operations** workflow. The **Watchdog** workflow checks the environments
