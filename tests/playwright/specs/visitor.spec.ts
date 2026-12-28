@@ -69,6 +69,7 @@ test('the page about automatic updates is linked from the front page and leads t
     'Open pull requests': `${demo}/pulls`,
     'Closed pull requests': `${demo}/pulls?q=is%3Apr+is%3Aclosed`,
     'GitHub Actions': `${demo}/actions`,
+    'The tests of this site': `${demo}/tree/main/tests/playwright/specs`,
   };
   for (const [name, address] of Object.entries(links)) {
     await expect(page.getByRole('main').getByRole('link', { name, exact: true })).toHaveAttribute('href', address);

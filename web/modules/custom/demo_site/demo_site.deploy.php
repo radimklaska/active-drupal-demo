@@ -11,13 +11,12 @@
 declare(strict_types=1);
 
 /**
- * Add the page about automatic updates and mention it on the front page.
+ * Add the page about automatic updates and bring the other pages up to date.
  */
 function demo_site_deploy_automatic_updates(): string {
   $nodes = \Drupal::entityTypeManager()->getStorage('node');
-  $found = $nodes->loadByProperties(['uuid' => '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c001']);
-  $front = reset($found);
-  if ($front === FALSE) {
+  $front = '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c001';
+  if ($nodes->loadByProperties(['uuid' => $front]) === []) {
     // A new site: the script runs after this and creates everything.
     return 'There is no demo content to change yet.';
   }
@@ -34,48 +33,48 @@ function demo_site_deploy_automatic_updates(): string {
     $link->set('weight', 4)->save();
   }
 
-  $body = $front->get('body')->value;
-  if (str_contains($body, '/automatic-updates')) {
-    return 'The front page mentions automatic updates already.';
+  // Only these texts are replaced, so other edits made on the site are kept.
+  $changes = [
+    $front => [
+      '<li><strong>Safe copies of production.' => '<li><strong>Automatic updates.</strong> New versions of Drupal core, modules and other packages are looked for every day. They go live when the browser tests of the site pass. <a href="/automatic-updates">See them at work</a>.</li>' . "\n  " . '<li><strong>Safe copies of production.',
+    ],
+    // Environments.
+    '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c003' => [
+      '<li>Every environment that is not production asks for a user name and a password and tells search engines to stay away.</li>' => '<li>Every environment that is not production tells search engines to stay away. By default it also asks for a user name and a password. This demonstration has that turned off, so anyone can look at its development site and previews.</li>',
+    ],
+    // Get started.
+    '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c005' => [
+      'You get <code>active-drupal.yml</code>, four short workflows ' => 'You get <code>active-drupal.yml</code>, five short workflows, starter browser tests ',
+      '<li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>' => '<li>Push. The development site is installed from the exported configuration, and production follows when you start its deploy.</li>' . "\n  " . '<li>Add browser tests for what your site must be able to do. They turn on the <a href="/automatic-updates">automatic updates</a>.</li>',
+    ],
+  ];
+  $messages = [];
+  foreach ($changes as $uuid => $texts) {
+    $found = $nodes->loadByProperties(['uuid' => $uuid]);
+    $page = reset($found);
+    if ($page === FALSE) {
+      continue;
+    }
+    $body = $page->get('body')->value;
+    foreach ($texts as $before => $after) {
+      if (str_contains($body, $after)) {
+        continue;
+      }
+      if (!str_contains($body, $before)) {
+        $messages[] = 'Not found on "' . $page->label() . '", change it by hand: ' . $before;
+        continue;
+      }
+      $body = str_replace($before, $after, $body);
+    }
+    if ($body === $page->get('body')->value) {
+      continue;
+    }
+    $page->get('body')->value = $body;
+    $page->setNewRevision();
+    $page->setRevisionLogMessage('Automatic updates, browser tests and open previews.');
+    $page->setRevisionCreationTime(\Drupal::time()->getRequestTime());
+    $page->save();
+    $messages[] = 'Updated "' . $page->label() . '".';
   }
-  // Only this item is added, so edits made on the site are kept.
-  $next = '<li><strong>Safe copies of production.';
-  if (!str_contains($body, $next)) {
-    return 'The list on the front page was changed by hand. Mention automatic updates there yourself.';
-  }
-  $item = '<li><strong>Automatic updates.</strong> New versions of Drupal core, modules and other packages are looked for every day. They go live when the browser tests of the site pass. <a href="/automatic-updates">See them at work</a>.</li>';
-  $front->get('body')->value = str_replace($next, $item . "\n  " . $next, $body);
-  $front->setNewRevision();
-  $front->setRevisionLogMessage('Mention automatic updates.');
-  $front->setRevisionCreationTime(\Drupal::time()->getRequestTime());
-  $front->save();
-  return 'Added automatic updates to the front page.';
-}
-
-/**
- * Say that development and preview sites do not ask for a password anymore.
- */
-function demo_site_deploy_open_previews(): string {
-  $nodes = \Drupal::entityTypeManager()->getStorage('node');
-  $found = $nodes->loadByProperties(['uuid' => '5f0c1d0e-6a53-4b53-9d0e-3b1a52f5c003']);
-  $page = reset($found);
-  if ($page === FALSE) {
-    return 'There is no demo content to change yet.';
-  }
-
-  $before = '<li>Every environment that is not production asks for a user name and a password and tells search engines to stay away.</li>';
-  $after = '<li>Every environment that is not production tells search engines to stay away. By default it also asks for a user name and a password. This demonstration has that turned off, so anyone can look at its development site and previews.</li>';
-  $body = $page->get('body')->value;
-  if (str_contains($body, $after)) {
-    return 'The page about environments is up to date already.';
-  }
-  if (!str_contains($body, $before)) {
-    return 'The page about environments was changed by hand. Mention there yourself that previews have no password.';
-  }
-  $page->get('body')->value = str_replace($before, $after, $body);
-  $page->setNewRevision();
-  $page->setRevisionLogMessage('Development and preview sites are open to everybody.');
-  $page->setRevisionCreationTime(\Drupal::time()->getRequestTime());
-  $page->save();
-  return 'Updated the page about environments.';
+  return implode("\n", $messages);
 }
