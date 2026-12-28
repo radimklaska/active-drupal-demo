@@ -40,9 +40,7 @@ jobs:
           repository: radimklaska/active-drupal
           ref: claude/project-thread-wztxxz
           path: .active-drupal-toolkit
-      - uses: ddev/github-action-setup-ddev@3f54a5a1f9d5113d28f9e8abc49997714a892c04
-        with:
-          autostart: false
+      - run: .active-drupal-toolkit/scripts/runner-ddev.sh
       - run: |
           set -euo pipefail
           T=.active-drupal-toolkit
