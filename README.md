@@ -26,7 +26,7 @@ default. They hold sanitized data and tell search engines to stay away.
 | Path | What it is |
 |---|---|
 | `active-drupal.yml` | The project as active-drupal sees it: name, domain, environments, backups. |
-| `.github/workflows/` | Five short workflows that call the reusable workflows of the toolkit. |
+| `.github/workflows/` | Six short workflows that call the reusable workflows of the toolkit. |
 | `composer.json`, `composer.lock` | Drupal core, the contributed modules and the toolkit. |
 | `config/sync/` | The exported configuration, imported on every deploy. |
 | `config/splits/` | What differs between production (`prod`) and everything else (`nonprod`). |
@@ -117,6 +117,10 @@ Backups, restores, rollbacks and the other operations are started from the
 **Operations** workflow. The **Watchdog** workflow checks the environments
 once a day.
 
+The **Notifications** workflow reports to two Discord channels: failures and
+what waits for a person go to the priority channel, deploys and updates to the
+normal one.
+
 ## How this project was set up
 
 The steps are the ones from
@@ -138,6 +142,7 @@ The steps are the ones from
    | `DEPLOY_SSH_KNOWN_HOSTS` | The host key of the hosting, so that deploys talk to the right server only. |
    | `ACTIVE24_API_KEY`, `ACTIVE24_API_SECRET` | A key for the hosting API, used to create databases. |
    | `PREVIEW_AUTH` | `user:password` for development and preview sites. Not used while `protect` is off. |
+   | `DISCORD_WEBHOOK`, `DISCORD_WEBHOOK_PRIORITY` | The webhooks of the two Discord channels. |
 
 Nothing else is stored outside the hosting: database passwords, the hash salt
 and the backup password are created on the host and stay there.
