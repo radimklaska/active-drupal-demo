@@ -69,11 +69,14 @@ updates:
 backup:
   enabled: true
   schedule: '17 2 * * *'
+  # The newest backup of each of the last three days that have one, nothing
+  # older. "last" cannot be lower than 1. All four are set because a missing
+  # one falls back to the default of active-drupal.
   retention:
-    last: 3
-    daily: 7
-    weekly: 4
-    monthly: 6
+    last: 1
+    daily: 3
+    weekly: 0
+    monthly: 0
   # A second copy outside the hosting. Turned off for this demonstration.
   offsite:
     enabled: false
