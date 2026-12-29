@@ -51,6 +51,9 @@ deploy:
   keep_releases: 3
   # Development and preview sites start from the sanitized copy of production.
   seed: true
+  # Before each deploy, development gets a fresh sanitized copy of production.
+  # Content made by hand on the development site is lost every time.
+  refresh: true
   install:
     # Core's Standard profile cannot be installed from exported configuration,
     # so the site is installed from the profile and config/sync is imported
@@ -84,6 +87,27 @@ updates:
   # Where such a merge goes. With "prod", updates start from main, go live and are
   # then merged into dev, so nothing unfinished on dev goes live with them.
   deploy: ['dev', 'prod']
+
+# Pictures of these pages, compared by Playwright on a desktop and a phone size:
+# - a pull request, running in DDEV on GitHub, with the development site,
+#   or, when it is for the branch of production, with that branch in DDEV,
+# - development and production with themselves, right before and after a deploy.
+# A difference is a warning with a report; for automatic updates it stops the
+# merge, or the deploy to the next environment.
+visual:
+  enabled: true
+  paths:
+    - /
+    - /how-it-works
+    - /environments
+    - /backups
+    - /get-started
+    - /user/login
+  # Parts of a page that differ between environments, as CSS selectors.
+  # This block names the release and the environment.
+  ignore: ['#block-olivero-deployment-info']
+  # How many pixels of a page may differ.
+  max_diff_pixels: 100
 
 backup:
   enabled: true
