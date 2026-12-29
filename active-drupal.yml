@@ -66,6 +66,13 @@ deploy:
     status: 200
     contains: 'active-drupal'
 
+# Each deploy of production gets a version tag and a release on GitHub. The second
+# number goes up when taking the release back involves the database, the third when
+# it is code only. The first one is raised here, by hand.
+releases:
+  enabled: true
+  major: 1
+
 # Daily updates of Drupal core, modules and all other Composer packages
 # (.github/workflows/updates.yml). They need Playwright tests in
 # tests/playwright/specs.
