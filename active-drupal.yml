@@ -60,7 +60,7 @@ deploy:
     # straight after.
     arguments: ['standard']
     # The pages and menu links of this site.
-    post: ['drush php:script scripts/demo-content.php']
+    post: ['dr php:script scripts/demo-content.php']
   smoke:
     path: /
     status: 200
