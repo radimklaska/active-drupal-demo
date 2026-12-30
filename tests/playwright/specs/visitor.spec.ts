@@ -124,6 +124,17 @@ test('visitors cannot register or see the administration', async ({ page }) => {
   }
 });
 
+test('visitors find no contact form, no comments and no text formats to write with', async ({ page }) => {
+  for (const path of ['/contact', '/comment/reply/node/1/comment']) {
+    const response = await page.goto(path);
+    expect(response?.status(), path).toBe(404);
+  }
+  await page.goto('/filter/tips');
+  // Plain text is the fallback of Drupal and open to everybody. It allows no HTML.
+  await expect(page.getByRole('main')).toContainText('No HTML tags allowed');
+  await expect(page.getByRole('main')).not.toContainText('Allowed HTML tags');
+});
+
 test('an unknown address gives a proper "not found" page', async ({ page }) => {
   const response = await page.goto('/no-such-page');
   expect(response?.status()).toBe(404);
