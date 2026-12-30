@@ -42,6 +42,10 @@ modules: Configuration Split, Environment Indicator, Stage File Proxy (not on
 production) and Configuration Read-only (production only). Visitors cannot
 register and there are no comments or contact forms.
 
+Core modules that the site does not use are uninstalled. Field UI and Views UI are
+in the `nonprod` split: configuration on production changes through deployments
+only, so their screens have no use there.
+
 ## Working on the site
 
 You need [DDEV](https://ddev.com/).
