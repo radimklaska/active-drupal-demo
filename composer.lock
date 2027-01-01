@@ -1096,7 +1096,7 @@
                 }
             ],
             "description": "Provides stage_file_proxy module.",
-            "homepage": "https://www.drupal.org/project/stage_file_proxy",
+            "homepage": "https://classic.drupal.org/project/stage_file_proxy",
             "keywords": [
                 "Actively maintained",
                 "Developer tools"
@@ -2540,12 +2540,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/radimklaska/active-drupal.git",
-                "reference": "ae0ad2b9d83a7a14e3aa5f44f5f4f054ee437930"
+                "reference": "4fd4495b1a54d1e79ed4d9d39d524c4d376f3472"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/radimklaska/active-drupal/zipball/ae0ad2b9d83a7a14e3aa5f44f5f4f054ee437930",
-                "reference": "ae0ad2b9d83a7a14e3aa5f44f5f4f054ee437930",
+                "url": "https://api.github.com/repos/radimklaska/active-drupal/zipball/4fd4495b1a54d1e79ed4d9d39d524c4d376f3472",
+                "reference": "4fd4495b1a54d1e79ed4d9d39d524c4d376f3472",
                 "shasum": ""
             },
             "require": {
@@ -2598,8 +2598,8 @@
                 "source": "https://github.com/radimklaska/active-drupal",
                 "wiki": "https://github.com/radimklaska/active-drupal/wiki"
             },
-            "time": "2026-12-30T19:57:26+00:00",
-            "published-time": "2026-12-30T19:57:31+00:00"
+            "time": "2026-12-31T17:56:07+00:00",
+            "published-time": "2026-12-31T17:56:12+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
